@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+    font-family: "Inter", Arial, sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+button {
+    cursor: pointer;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+button, input, select, textarea { transition: background-color .15s, border-color .15s, box-shadow .15s; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #0d9488; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; }
+article.bg-white { border-color: #e2e8f0; box-shadow: 0 3px 14px #0f172a08; }

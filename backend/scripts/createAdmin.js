@@ -1,0 +1,3 @@
+require('dotenv').config();
+const mongoose=require('mongoose'), User=require('../models/User'), connectDB=require('../config/db');
+(async()=>{try{const {ADMIN_EMAIL:email,ADMIN_PASSWORD:password,ADMIN_PHONE:phone}=process.env;if(!email||!password||password.length<8||Buffer.byteLength(password)>72||!/^\d{10}$/.test(phone||''))throw Error('Set ADMIN_EMAIL, ADMIN_PASSWORD (8+ characters), ADMIN_PHONE in .env');await connectDB();if(await User.findOne({email:email.toLowerCase()}))throw Error('Email already exists; use a new admin email');await User.create({name:'Hospital Admin',email,password,phone,role:'admin'});console.log('Admin created');}catch(e){console.error(e.message);process.exitCode=1}finally{await mongoose.disconnect()}})();
